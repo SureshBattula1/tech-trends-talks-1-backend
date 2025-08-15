@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "Laravel Blog API Collection - Fixed",
+    "description": "Complete API collection for Laravel Blog Application with correct route structure",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set base URL dynamically",
+          "pm.environment.set('baseUrl', 'http://localhost:8000/api');"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "categories"]
+            },
+            "description": "Retrieve all active categories with their subcategories and blogs"
+          }
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "categories", "1"]
+            },
+            "description": "Get a specific category by ID"
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Technology\",\n  \"description\": \"Latest technology news and updates\",\n  \"image\": \"https://example.com/tech.jpg\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "categories"]
+            },
+            "description": "Create a new category (Admin endpoint)"
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Technology\",\n  \"description\": \"Updated technology description\",\n  \"image\": \"https://example.com/updated-tech.jpg\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "categories", "1"]
+            },
+            "description": "Update an existing category (Admin endpoint)"
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "categories", "1"]
+            },
+            "description": "Delete a category (Admin endpoint)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subcategories",
+      "item": [
+        {
+          "name": "Get All Subcategories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/subcategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "subcategories"]
+            },
+            "description": "Retrieve all active subcategories"
+          }
+        },
+        {
+          "name": "Get Subcategory by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/subcategories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "subcategories", "1"]
+            },
+            "description": "Get a specific subcategory by ID"
+          }
+        },
+        {
+          "name": "Create Subcategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Web DevelopmentThe routes are not registered properly in the application. This usually happens if the RouteServiceProvider is not loading the api.php routes or if the cache is stale.
+
+Let me clear the route cache and config cache and then re-cache them to refresh the routes.
+
+<execute_command>
+<command>php artisan route:clear && php artisan config:clear && php artisan cache:clear && php artisan route:cache</command>
+</execute_command>

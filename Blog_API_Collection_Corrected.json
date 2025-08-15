@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "Laravel Blog API Collection - Corrected",
+    "description": "Complete API collection for Laravel Blog Application with correct route structure",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set base URL dynamically",
+          "pm.environment.set('baseUrl', 'http://localhost:8000/api');"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "categories"]
+            },
+            "description": "Retrieve all active categories with their subcategories and blogs"
+          }
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "categories", "1"]
+            },
+            "description": "Get a specific category by ID"
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Technology\",\n  \"description\": \"Latest technology news and updates\",\n  \"image\": \"https://example.com/tech.jpg\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "categories"]
+            },
+            "description": "Create a new category (Admin endpoint)"
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Technology\",\n  \"description\": \"Updated technology description\",\n  \"image\": \"https://example.com/updated-tech.jpg\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "categories", "1"]
+            },
+            "description": "Update an existing category (Admin endpoint)"
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "categories", "1"]
+            },
+            "description": "Delete a category (Admin endpoint)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subcategories",
+      "item": [
+        {
+          "name": "Get All Subcategories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/subcategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "subcategories"]
+            },
+            "description": "Retrieve all active subcategories"
+          }
+        },
+        {
+          "name": "Get Subcategory by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/subcategories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "subcategories", "1"]
+            },
+            "description": "Get a specific subcategory by ID"
+          }
+        },
+        {
+          "name": "Create Subcategory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Web Development\",\n  \"description\": \"Web development tutorials and guides\",\n  \"image\": \"https://example.com/web-dev.jpg\",\n  \"category_id\": 1,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/subcategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "subcategories"]
+            },
+            "description": "Create a new subcategory (Admin endpoint)"
+          }
+        },
+        {
+          "name": "Update Subcategory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Web Development\",\n  \"description\": \"Updated web development description\",\n  \"image\": \"https://example.com/updated-web-dev.jpg\",\n  \"category_id\": 1,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/subcategories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "subcategories", "1"]
+            },
+            "description": "Update an existing subcategory (Admin endpoint)"
+          }
+        },
+        {
+          "name": "Delete Subcategory",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/admin/subcategories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "admin", "subcategories", "1"]
+            },
+            "description": "Delete a subcategory (Admin endpoint)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blogs",
+      "item": [
+        {
+          "name": "Get All Blogs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/blogs?per_page=10&page=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "blogs"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "10"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Retrieve all published blogs with pagination"
+          }
+        },
+        {
+          "name": "Get Blog by<read_file>
+<path>Blog_API_Postman_Collection_Fixed.json</path>
+</read_file>
